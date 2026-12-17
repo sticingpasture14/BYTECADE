@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Байткейд — магазин ретро и пиксельных игр</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="fl" viewBox="0 0 16 16"><rect width="16" height="16" fill="#1A1A1A"/><rect x="1" y="1" width="14" height="14" fill="#2F55D4"/><rect x="4" y="1" width="8" height="5" fill="#D9D1CA"/><rect x="9" y="2" width="2" height="3" fill="#1A1A1A"/><rect x="3" y="8" width="10" height="7" fill="#F5D547"/><rect x="4" y="10" width="8" height="1" fill="#1A1A1A"/><rect x="4" y="12" width="6" height="1" fill="#1A1A1A"/></symbol>
+<symbol id="fo" viewBox="0 0 16 13"><rect x=".5" y=".5" width="7" height="4" fill="#F5D547" stroke="#1A1A1A"/><rect x=".5" y="3.5" width="15" height="9" fill="#F5D547" stroke="#1A1A1A"/><rect x="2" y="5" width="12" height="1" fill="#FBE98F"/></symbol>
+<symbol id="bn" viewBox="0 0 14 16"><rect x=".5" y="1.5" width="13" height="2" fill="#D9D1CA" stroke="#1A1A1A"/><rect x="2.5" y="3.5" width="9" height="11.5" fill="#EFEAE4" stroke="#1A1A1A"/><path d="M5.5 6v7M8.5 6v7" stroke="#1A1A1A"/></symbol>
+<symbol id="dc" viewBox="0 0 12 16"><rect x=".5" y=".5" width="11" height="15" fill="#EFEAE4" stroke="#1A1A1A"/><path d="M3 5h6M3 8h6M3 11h6" stroke="#1A1A1A"/></symbol>
+<symbol id="dr" viewBox="0 0 12 16"><rect x=".5" y=".5" width="8" height="15" fill="#2F55D4" stroke="#1A1A1A"/><rect x="2" y="2" width="5" height="12" fill="#EFEAE4"/><rect x="6" y="8" width="2" height="2" fill="#F5D547"/></symbol>
+</svg>
+
+<header class="bar rs">
+<button class="logo" data-view="home" aria-label="На главную"><svg class="i"><use href="#fl"/></svg><span><b>БАЙТКЕЙД</b><small>магазин игр</small></span></button>
+<button class="b hn" data-view="catalog">Каталог</button>
+<button class="b hn" data-go="aut">Для авторов</button>
+<button class="b hn" data-say="about">О проекте</button>
+<input class="sk" id="q" type="search" placeholder="Поиск_" aria-label="Поиск игр">
+<button class="b" id="cartb">Корзина 0</button>
+<button class="b p" data-say="login">Вход</button>
+</header>
+
+<div class="layout">
+<nav class="icons" aria-label="Рабочий стол">
+<button class="ic" data-view="catalog"><svg class="i"><use href="#fo"/></svg><span>Каталог</span></button>
+<button class="ic" data-say="lib"><svg class="i"><use href="#fl"/></svg><span>Библиотека</span></button>
+<button class="ic" id="bin"><svg class="i"><use href="#bn"/></svg><span>Корзина</span></button>
+<button class="ic" data-go="aut"><svg class="i"><use href="#dc"/></svg><span>Для авторов</span></button>
+<button class="ic" data-say="about"><svg class="i"><use href="#dc"/></svg><span>О проекте</span></button>
+<button class="ic" data-say="login"><svg class="i"><use href="#dr"/></svg><span>Вход</span></button>
+</nav>
+
+<main class="wins" id="v-home">
+<section class="win" id="igra" data-t="Игра дня">
+<div class="tb"><svg class="i"><use href="#fl"/></svg><span>Игра дня</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd two">
+<div class="sk" style="padding:6px;align-self:start" id="hero"></div>
+<div>
+<h2 style="font-size:22px">Лунный фермер</h2>
+<p style="margin:8px 0 12px">Ретро-платформер о маленьком роботе, который выращивает урожай на Луне и собирает потерянные дискеты.</p>
+<span class="tag rs">ретро</span><span class="tag rs">пиксели</span><span class="tag rs">платформер</span>
+<p class="price">499 ₽</p>
+<div class="row" style="justify-content:flex-start"><button class="b p" id="buy">Купить</button><button class="b" id="more">Подробнее</button></div>
+</div></div>
+</section>
+
+<section class="win" id="zag" data-t="Загрузка…">
+<div class="tb"><svg class="i"><use href="#fl"/></svg><span>Загрузка…</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><p>Игр в каталоге: 1 280</p><div class="pg sk" aria-hidden="true"><div class="fl"></div></div><p>Авторов: 214</p></div>
+</section>
+
+<section class="win" id="slo" data-t="Слоган.txt">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Слоган.txt</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="menu"><span>Файл</span><span>Правка</span><span>Вид</span></div>
+<div class="sk note" style="margin:0 6px 6px">Игры, которые стоит сохранить<span class="cur" style="color:var(--re)">_</span></div>
+</section>
+
+<section class="win" id="nov" data-t="Новинки">
+<div class="tb"><svg class="i"><use href="#fo"/></svg><span>Новинки</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="menu"><span>Файл</span><span>Правка</span><span>Вид</span><span>Сортировка</span><span>Справка</span></div>
+<div class="tools"><button class="b" disabled>Назад</button><button class="b" disabled>Вперёд</button><button class="b" id="up" disabled>Вверх</button><button class="b" id="srch">Поиск</button><button class="b" disabled>Вид</button></div>
+<div class="addr"><span>Адрес:</span><div class="sk" id="adr">Байткейд:\Новинки\</div></div>
+<div class="gl sk" id="gl"></div>
+<div class="stat"><div class="sk" id="cnt"></div><div class="sk" id="sinf"></div><button class="b" id="opn" disabled>Открыть</button><button class="b p" id="add" disabled>В корзину</button></div>
+</section>
+
+<section class="win" id="pod" data-t="Подборки">
+<div class="tb"><svg class="i"><use href="#fo"/></svg><span>Подборки</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd fold" id="fold"></div>
+</section>
+
+<section class="win" id="aut" data-t="Новый автор?">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Новый автор?</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="ask"><div class="q" aria-hidden="true">?</div><div><h2 style="font-size:20px">Вы делаете игры?</h2><p id="atx" style="color:#4A433C">Выложите свою на Байткейд.</p></div></div>
+<div class="row"><button class="b p" id="pub">Выложить игру</button><button class="b" id="later">Позже</button></div></div>
+</section>
+</main>
+
+<main class="wins" id="v-cat" hidden>
+<section class="win" id="fil" data-t="Фильтры">
+<div class="tb"><svg class="i"><use href="#fo"/></svg><span>Фильтры</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd">
+<fieldset><legend>Жанр</legend>
+<label class="chk"><input type="checkbox" data-g="Платформер">Платформер</label>
+<label class="chk"><input type="checkbox" data-g="Головоломка">Головоломка</label>
+<label class="chk"><input type="checkbox" data-g="Ролевые">Ролевые</label>
+<label class="chk"><input type="checkbox" data-g="Гонки">Гонки</label>
+<label class="chk"><input type="checkbox" data-g="Аркада">Аркада</label>
+</fieldset>
+<fieldset><legend>Эпоха</legend>
+<label class="chk"><input type="checkbox" data-e2="90-е">90-е</label>
+<label class="chk"><input type="checkbox" data-e2="2000-е">2000-е</label>
+<label class="chk"><input type="checkbox" data-e2="Инди">Инди</label>
+</fieldset>
+<label for="rng" style="font-weight:500">Цена: <span id="pr">до 500 ₽</span></label>
+<input type="range" id="rng" min="100" max="500" step="50" value="500">
+<label for="srt" style="font-weight:500">Сортировка</label>
+<select id="srt"><option value="new">По новизне</option><option value="low">Сначала дешёвые</option><option value="high">Сначала дорогие</option><option value="name">По названию</option></select>
+<button class="b" id="creset" style="width:100%">Сбросить</button>
+</div>
+</section>
+
+<section class="win" id="cat" data-t="Каталог">
+<div class="tb"><svg class="i"><use href="#fo"/></svg><span>Каталог</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="menu"><span>Файл</span><span>Вид</span><span>Правка</span><span>Сортировка</span><span>Справка</span></div>
+<div class="tools"><button class="b" disabled>Назад</button><button class="b" disabled>Вперёд</button><button class="b" disabled>Вверх</button><button class="b" id="csrch">Поиск</button><button class="b" disabled>Вид</button></div>
+<div class="addr"><span>Адрес:</span><div class="sk">Байткейд:\Каталог\</div></div>
+<div class="gl sk" id="cgl" style="max-height:none"></div>
+<div class="pgs" id="pgs"></div>
+<div class="stat"><div class="sk" id="ccnt"></div><div class="sk" id="csinf">Выберите игру</div><button class="b" id="copn" disabled>Открыть</button><button class="b p" id="cadd" disabled>В корзину</button></div>
+</section>
+</main>
+
+<main class="wins" id="v-game" hidden>
+<section class="win" id="gmain" data-t="Игра">
+<div class="tb"><svg class="i"><use href="#fl"/></svg><span id="gt"></span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd">
+<div style="margin-bottom:12px"><button class="b" data-view="catalog">← Каталог</button></div>
+<div class="two">
+<div><div class="sk" style="padding:6px" id="gcv"></div><div class="shots" id="gsh"></div></div>
+<div>
+<h2 id="gnm" style="font-size:22px;margin-bottom:10px"></h2>
+<div class="rq"><span>Жанр</span><b id="ggn"></b></div>
+<div class="rq"><span>Эпоха</span><b id="gyr"></b></div>
+<div class="rq"><span>Автор</span><b id="gau"></b></div>
+<p class="price" id="gpr"></p>
+<div class="row" style="justify-content:flex-start"><button class="b p" id="gbuy">Купить</button><button class="b" id="gwish">В желаемое</button></div>
+</div></div></div>
+</section>
+
+<section class="win" id="gdesc" data-t="Описание.txt">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Описание.txt</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="menu"><span>Файл</span><span>Вид</span><span>Правка</span></div>
+<div class="sk sc" id="gtx" style="margin:0 6px 6px;padding:12px;white-space:pre-line;min-height:160px"></div>
+</section>
+
+<section class="win" id="greq" data-t="Требования">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Требования</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="rq"><span>ОС</span><b>Windows 95 / 98 / 10</b></div><div class="rq"><span>Процессор</span><b>Pentium 100 МГц</b></div><div class="rq"><span>Память</span><b>16 МБ</b></div><div class="rq"><span>Диск</span><b>50 МБ</b></div></div>
+</section>
+
+<section class="win" id="gauth" data-t="Об авторе">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Об авторе</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="rev" style="border:0"><div class="av" id="gav" style="width:56px;height:56px;font-size:22px"></div><div><b id="gnick"></b><p style="font-size:13px;color:#4A433C">Независимый разработчик</p></div></div><button class="b" id="gauthor" style="width:100%">Все игры автора</button></div>
+</section>
+
+<section class="win" id="grev" data-t="Отзывы">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Отзывы</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="rev"><div class="av">А</div><div><b>Аня · 5/5</b><p style="font-size:13px">Ностальгия с первых секунд!</p></div></div><div class="rev"><div class="av">М</div><div><b>Макс · 4/5</b><p style="font-size:13px">Пиксели и музыка на высоте.</p></div></div><div class="rev" style="border:0"><div class="av">О</div><div><b>Ольга · 4/5</b><p style="font-size:13px">Мало уровней, но хочется ещё.</p></div></div></div>
+</section>
+
+<section class="win" id="gsim" data-t="Похожие игры">
+<div class="tb"><svg class="i"><use href="#fo"/></svg><span>Похожие игры</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="gl sk" id="gsl" style="max-height:none;margin:0"></div></div>
+</section>
+</main>
+
+<main class="wins" id="v-cart" hidden>
+<section class="win" id="kor" data-t="Корзина">
+<div class="tb"><svg class="i"><use href="#bn"/></svg><span>Корзина</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div id="kl"></div><div class="tot"><span>Итого:</span><b id="kt"></b></div><button class="b" id="kclr" style="margin-top:14px">Очистить корзину</button></div>
+</section>
+
+<section class="win" id="ofo" data-t="Оформление заказа">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Оформление заказа</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd">
+<p style="font-size:13px" id="stp">Шаг 2 из 3</p>
+<div class="pg sk" aria-hidden="true" style="margin:6px 0 14px"><div id="stb" style="height:100%;width:66%;background:repeating-linear-gradient(90deg,var(--bl) 0 14px,transparent 14px 17px)"></div></div>
+<label for="mail" style="font-weight:500">Контакты</label>
+<input id="mail" type="email" class="sk fld" placeholder="E-mail_" autocomplete="email">
+<p id="err" role="alert" style="color:#A82828;font-size:13px;min-height:22px"></p>
+<fieldset><legend>Оплата</legend>
+<label class="chk"><input type="radio" name="pay" checked>Банковская карта</label>
+<label class="chk"><input type="radio" name="pay">СБП</label>
+<label class="chk"><input type="radio" name="pay">Подарочная карта Байткейд</label>
+</fieldset>
+<div style="display:flex;gap:8px"><input id="promo" class="sk fld" placeholder="Промокод_" aria-label="Промокод" style="margin:0"><button class="b" id="apromo">Применить</button></div>
+<p id="pmsg" style="font-size:13px;min-height:24px;padding-top:4px"></p>
+<p style="margin:4px 0 14px">К оплате: <b id="kpay" style="font-size:20px"></b></p>
+<div class="row" style="justify-content:space-between"><button class="b" data-view="catalog">Назад</button><button class="b p" id="pay">Оплатить</button></div>
+</div>
+</section>
+
+<section class="win" id="more2" data-t="Добавьте ещё">
+<div class="tb"><svg class="i"><use href="#fo"/></svg><span>Добавьте ещё</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="gl sk" id="kmore" style="max-height:none;margin:0"></div></div>
+</section>
+
+<section class="win" id="done" hidden>
+<div class="tb"><svg class="i"><use href="#fl"/></svg><span>Заказ оформлен</span><button data-m aria-label="Закрыть" style="background:var(--re);color:var(--fi)">×</button></div>
+<div class="bd"><div class="ask"><div class="q" style="width:48px;height:48px;font-size:26px" aria-hidden="true">!</div><div><h2 style="font-size:18px">Заказ оформлен!</h2><p style="font-size:13px;color:#4A433C">Игры добавлены в вашу библиотеку.</p></div></div>
+<div class="row"><button class="b p" data-say="lib">Открыть библиотеку</button><button class="b" data-m>ОК</button></div></div>
+</section>
+</main>
+
+<main class="wins" id="v-up" hidden>
+<section class="win" id="upl" data-t="Загрузка игры">
+<div class="tb"><svg class="i"><use href="#fl"/></svg><span>Загрузка игры</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="uw">
+<div class="steps sk" id="steps"><button class="b on" data-st="1">1 Данные</button><button class="b" data-st="2" disabled>2 Файлы</button><button class="b" data-st="3" disabled>3 Цена</button><button class="b" data-st="4" disabled>4 Проверка</button></div>
+<div>
+<div data-p="1">
+<label class="lbl" for="un" style="margin-top:0">Название</label><input id="un" class="sk fld" maxlength="40" autocomplete="off">
+<div class="two" style="grid-template-columns:1fr 1fr;gap:12px">
+<div><label class="lbl" for="ug">Жанр</label><select id="ug"><option value="">Выберите жанр_</option><option>Платформер</option><option>Головоломка</option><option>Ролевые</option><option>Гонки</option><option>Аркада</option></select></div>
+<div><label class="lbl" for="ue">Эпоха</label><select id="ue"><option value="">Выберите эпоху_</option><option>90-е</option><option>2000-е</option><option>Инди</option></select></div>
+</div>
+<label class="lbl" for="ud" style="margin-top:0">Описание</label><textarea id="ud" class="sk fld" maxlength="600"></textarea>
+</div>
+<div data-p="2" hidden>
+<span class="lbl" style="margin-top:0">Файл игры</span>
+<div class="sk drop" id="uz"><span id="uzn">Перетащите файл .zip сюда</span><button class="b" id="uzb">Выбрать файл</button><input type="file" id="uzf" accept=".zip" hidden></div>
+<span class="lbl">Обложка</span>
+<div class="slots"><button class="sk slot" id="ucv">Обложка</button><input type="file" id="ucf" accept="image/*" hidden></div>
+<span class="lbl">Скриншоты</span>
+<div class="slots"><button class="sk slot" id="us0">1</button><input type="file" id="usf0" accept="image/*" hidden><button class="sk slot" id="us1">2</button><input type="file" id="usf1" accept="image/*" hidden><button class="sk slot" id="us2">3</button><input type="file" id="usf2" accept="image/*" hidden></div>
+</div>
+<div data-p="3" hidden>
+<label class="lbl" for="upr" style="margin-top:0">Цена, ₽</label><input id="upr" class="sk fld" type="number" min="0" max="9999" value="299" style="max-width:200px">
+<label class="chk" style="margin-top:18px"><input type="checkbox" id="ua">Согласен с условиями</label>
+</div>
+<div data-p="4" hidden><p style="margin-bottom:10px">Проверьте данные перед публикацией. После неё игра появится в каталоге.</p><div id="usum"></div></div>
+<p id="uerr" role="alert" style="color:#A82828;font-size:13px;min-height:22px;margin-top:10px"></p>
+<div class="row" style="justify-content:space-between"><div class="row"><button class="b" id="uback">Назад</button><button class="b" id="udraft">Сохранить черновик</button></div><button class="b p" id="unext">Далее</button></div>
+</div>
+</div>
+</section>
+
+<section class="win" id="prev" data-t="Предпросмотр">
+<div class="tb"><svg class="i"><use href="#fo"/></svg><span>Предпросмотр</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="sk" style="padding:6px" id="pcv"></div><b id="pnm" style="display:block;margin-top:10px"></b><p id="ppr" style="color:#5A5249"></p><button class="b p" disabled style="width:100%;margin-top:10px">В корзину</button></div>
+</section>
+
+<section class="win" id="tip" data-t="Подсказка">
+<div class="tb"><svg class="i"><use href="#dc"/></svg><span>Подсказка</span><button class="rs" data-m aria-label="Свернуть">_</button><button class="rs" disabled aria-label="Развернуть">□</button><button data-x aria-label="Закрыть">×</button></div>
+<div class="bd"><div class="ask" style="margin:0"><div class="q" style="width:44px;height:44px;font-size:24px" aria-hidden="true">!</div><div><b>Совет</b><p style="font-size:13px">Обложка 640×480 в пиксельном стиле лучше всего смотрится в каталоге.</p></div></div></div>
+</section>
+</main>
+</div>
+
+<footer class="ft rs"><span>© Байткейд, 2026</span><button data-say="help">Поддержка</button><button data-say="terms">Условия и правила</button><button data-go="aut">Для авторов</button></footer>
+
+<div id="sm" class="rs" hidden>
+<div class="sd">БАЙТКЕЙД</div>
+<ul>
+<li><button data-view="catalog"><svg class="i"><use href="#fo"/></svg>Каталог</button></li>
+<li><button data-go="pod"><svg class="i"><use href="#fo"/></svg>Подборки</button></li>
+<li><button data-say="lib"><svg class="i"><use href="#fl"/></svg>Библиотека</button></li>
+<li><button data-go="aut"><svg class="i"><use href="#dc"/></svg>Для авторов</button></li>
+<li><button data-say="help"><svg class="i"><use href="#dc"/></svg>Поддержка</button></li>
+<li><hr></li>
+<li><button data-say="bye"><svg class="i"><use href="#dr"/></svg>Завершение работы…</button></li>
+</ul>
+</div>
+
+<div id="dlg" class="win" role="dialog" aria-labelledby="dt" hidden>
+<div class="tb"><svg class="i"><use href="#fl"/></svg><span id="dt"></span><button data-d aria-label="Закрыть" style="background:var(--re);color:var(--fi)">×</button></div>
+<div class="bd"><p id="db"></p><div class="row"><button class="b p" data-d>ОК</button></div></div>
+</div>
+
+<div id="tk" class="rs">
+<button class="b st" id="start" aria-expanded="false"><svg class="i"><use href="#fl"/></svg>Пуск</button>
+<div class="tks" id="tks"></div>
+<div class="tray sk"><span id="tc">0 в корзине</span><span id="clk">12:00</span></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
